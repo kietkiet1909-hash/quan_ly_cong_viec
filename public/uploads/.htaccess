@@ -1,0 +1,7 @@
+# Thư mục dành cho tệp công khai (hiện chưa dùng). Tắt thực thi script.
+Options -ExecCGI
+RemoveHandler .php .phtml .php3 .php4 .php5 .phps
+RemoveType .php .phtml .php3 .php4 .php5 .phps
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /$
+Allow: /login
+Allow: /register
+Allow: /assets/
+Disallow: /admin
+Disallow: /api
+Disallow: /dashboard
+Disallow: /tasks
+Disallow: /projects
+Disallow: /chat
+Disallow: /profile
+Disallow: /support
+Disallow: /notifications

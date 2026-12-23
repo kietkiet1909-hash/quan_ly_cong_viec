@@ -1,0 +1,33 @@
+# QLCV - cấu hình Apache cho thư mục dự án (htdocs/QLCV). Cần bật mod_rewrite (XAMPP bật sẵn).
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1) Chặn truy cập trực tiếp các thư mục nội bộ (mã nguồn, cấu hình, CSDL, log, upload riêng tư...)
+    RewriteRule ^(app|config|database|languages|resources|routes|storage|tools)(/|$) - [F,L]
+
+    # 2) Chặn file ẩn (.env, .git...) và file nhạy cảm
+    RewriteRule (^|/)\.(?!well-known) - [F,L]
+    RewriteRule \.(env|sql|md|log|example|lock|bak|zip)$ - [F,L]
+
+    # 3) Tài nguyên tĩnh nằm trong public/
+    RewriteRule ^(assets|uploads)/(.*)$ public/$1/$2 [L]
+    RewriteRule ^(favicon\.svg|robots\.txt)$ public/$1 [L]
+
+    # 4) Mọi URL còn lại (không phải file thật) đi qua front controller
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    # Không có mod_rewrite: website không thể hoạt động. Hãy bật mod_rewrite trong Apache.
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

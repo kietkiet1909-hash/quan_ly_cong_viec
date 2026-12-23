@@ -1,0 +1,18 @@
+/* ==========================================================================
+   QLCV - Khu vực quản trị & hỗ trợ
+   ========================================================================== */
+.admin-toolbar { display: flex; gap: var(--sp-3); flex-wrap: wrap; align-items: center; justify-content: space-between; padding: var(--sp-4); }
+.role-admin { background: var(--danger-soft); color: var(--danger); }
+.role-support { background: var(--info-soft); color: var(--info); }
+.role-user { background: var(--surface-2); color: var(--text-muted); }
+.status-active, .conv-open { background: var(--success-soft); color: var(--success); }
+.status-locked, .conv-closed { background: var(--surface-2); color: var(--text-muted); }
+.conv-pending { background: var(--warning-soft); color: var(--warning); }
+.lang-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-4); }
+.lang-fields .lang-flag { margin-right: 6px; }
+.log-details { color: var(--text-muted); font-size: var(--fs-sm); max-width: 360px; word-break: break-word; }
+.queue-stats { display: flex; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-4); }
+.queue-stats .chip { padding: var(--sp-2) var(--sp-4); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); font-size: var(--fs-sm); }
+.queue-stats .chip b { font-size: var(--fs-lg); margin-right: 6px; }
+.form-card { max-width: 760px; }
+.form-actions { display: flex; gap: var(--sp-3); margin-top: var(--sp-5); flex-wrap: wrap; }
